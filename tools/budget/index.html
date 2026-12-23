@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4858">
+<title>변동수입 생활비 가계부 - 알바·과외 수입으로 이번 주 쓸 돈 계산</title>
+<meta name="description" content="수입이 들쭉날쭉한 학생·알바생을 위한 무료 가계부. 받은 돈만 나눠 이번 주 쓸 수 있는 돈을 계산하고, 기록은 내 기기(브라우저)에만 저장됩니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../index.html" style="color:#fff;font-size:14px;opacity:.85;text-decoration:none">← 계산기 모음</a>
+  <h1>변동수입 생활비 가계부</h1>
+  <p class="sub">받은 돈만 나눠서, 이번 주 쓸 수 있는 돈</p>
+</header>
+
+<nav class="tabs" aria-label="화면">
+  <button type="button" data-go="week" class="on">이번 주</button>
+  <button type="button" data-go="rows">기록</button>
+  <button type="button" data-go="close">월 마감</button>
+  <button type="button" data-go="settings">설정</button>
+</nav>
+
+<p id="notice" class="notice" hidden></p>
+
+<main>
+  <!-- 이번 주 -->
+  <section id="tab-week" class="tab" data-tab="week">
+    <div class="week-side">
+    <div class="hero">
+      <div class="hero-label">오늘 기준 이번 주 남은 돈 <span id="hero-week"></span></div>
+      <div class="hero-num" id="hero-left">-</div>
+      <div class="hero-sub" id="hero-sub"></div>
+    </div>
+    <ul class="facts">
+      <li><span>이번 달</span><b id="f-period"></b></li>
+      <li><span>이번 달 주 수</span><b id="f-weeks"></b></li>
+      <li><span>떼어 둘 돈 (고정+저축+여유)</span><b id="f-reserve"></b></li>
+    </ul>
+    </div>
+    <div class="week-main">
+    <h2>주차별 한도</h2>
+    <div id="week-list" class="cards"></div>
+    <p class="hint">아직 받지 않은 수입은 세지 않습니다. 남기거나 넘긴 돈은 남은 주들 한도에 자동으로 나눠 들어갑니다 (한 주 최대까지).</p>
+    </div>
+  </section>
+
+  <!-- 기록 -->
+  <section id="tab-rows" class="tab" data-tab="rows" hidden>
+    <form id="row-form" class="panel" autocomplete="off">
+      <h2 id="row-form-title">기록 넣기</h2>
+      <div class="seg" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="kind" value="지출" checked><span>지출</span></label>
+        <label><input type="radio" name="kind" value="수입"><span>수입</span></label>
+      </div>
+      <label class="field">날짜<input type="date" name="date" required></label>
+      <label class="field">분류<select name="cat"></select></label>
+      <label class="field">금액 (원)<input type="number" name="amount" inputmode="numeric" min="0" step="1" required></label>
+      <label class="field">내용<input type="text" name="memo" maxlength="40" placeholder="예: 학식"></label>
+      <div class="row-btns">
+        <button type="submit" class="primary" id="row-submit">넣기</button>
+        <button type="button" id="row-cancel" hidden>고치기 취소</button>
+      </div>
+    </form>
+    <h2>기록 <small id="row-count"></small></h2>
+    <div id="row-list" class="list"></div>
+  </section>
+
+  <!-- 월 마감 -->
+  <section id="tab-close" class="tab" data-tab="close" hidden>
+    <h2>월 마감 <small id="c-period"></small></h2>
+    <ul class="facts" id="close-facts"></ul>
+    <h2>분류별 지출</h2>
+    <div id="cat-list" class="bars"></div>
+    <div class="panel">
+      <p>달이 끝나면 아래 버튼으로 새 달을 시작합니다. 시작일이 한 달 뒤로, '다음 달 넘길 돈'이 '지난달에서 넘어온 돈'으로 바뀌고 기록은 비워집니다. 먼저 '설정'에서 내보내기로 이번 달을 저장해 두세요.</p>
+      <button type="button" id="new-month">다음 달 시작</button>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="tab-settings" class="tab" data-tab="settings" hidden>
+    <form id="settings-form" class="panel">
+      <h2>기본 설정</h2>
+      <label class="field">이번 달 시작일<input type="date" name="start" required></label>
+      <label class="field">지난달에서 넘어온 돈<input type="number" name="carry" inputmode="numeric" step="1"></label>
+      <label class="field">이번 달 저축 목표<input type="number" name="save" inputmode="numeric" min="0" step="1"></label>
+      <label class="field">비상 여유분<input type="number" name="cushion" inputmode="numeric" min="0" step="1"></label>
+      <label class="field">한 주 생활비 최대 (0이면 제한 없음)<input type="number" name="cap" inputmode="numeric" min="0" step="1"></label>
+    </form>
+    <div class="panel">
+      <h2>고정 지출 <small id="fixed-total"></small></h2>
+      <p class="hint">월세·통신비·정기권·구독처럼 매달 나가는 돈. 실제로 낼 때는 기록에 분류 '고정비'로 적습니다.</p>
+      <div id="fixed-list" class="list"></div>
+      <form id="fixed-form" class="inline" autocomplete="off">
+        <input type="text" name="name" placeholder="항목" maxlength="30" required>
+        <input type="number" name="amount" placeholder="금액" inputmode="numeric" min="0" step="1" required>
+        <button type="submit">추가</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>내 자료</h2>
+      <p class="hint">자료는 이 브라우저 안에만 저장됩니다 (서버로 보내지 않음). 폰을 바꾸거나 브라우저 기록을 지우기 전에 내보내기로 파일을 받아 두세요.</p>
+      <div class="row-btns wrap">
+        <button type="button" id="export">내보내기 (JSON)</button>
+        <label class="btn">가져오기<input type="file" id="import" accept="application/json,.json" hidden></label>
+        <button type="button" id="load-example">예시 불러오기</button>
+        <button type="button" id="clear-all" class="danger">모두 지우기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

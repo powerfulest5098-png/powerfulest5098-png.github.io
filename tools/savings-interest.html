@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4858">
+<title>적금·예금 이자 계산기 - 단리·월복리, 이자소득세 15.4%·비과세</title>
+<meta name="description" content="적금(매달 납입)과 예금(한 번에 맡김)의 만기 이자를 단리·월복리로 계산하고, 이자소득세 15.4%·비과세·세금우대(직접 입력)를 골라 세후 수령액을 보여줍니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html">← 계산기 모음</a>
+  <h1>적금 · 예금 이자 계산기</h1>
+  <p>만기에 실제로 받는 돈(세후)을 한 번에</p>
+</header>
+<main>
+  <form id="calc" class="card" data-tool="savings" autocomplete="off">
+    <div class="radios" role="radiogroup" aria-label="상품">
+      <label><input type="radio" name="kind" value="installment" checked> 적금(매달 넣기)</label>
+      <label><input type="radio" name="kind" value="deposit"> 예금(한 번에 맡기기)</label>
+    </div>
+    <label for="amount">금액(원) - 적금은 월 납입액, 예금은 맡기는 돈</label>
+    <input id="amount" name="amount" type="number" inputmode="numeric" min="0" step="1" value="100000">
+    <div class="row2">
+      <div><label for="months">기간(개월)</label>
+        <input id="months" name="months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12"></div>
+      <div><label for="rate">연 금리(%)</label>
+        <input id="rate" name="rate" type="number" inputmode="decimal" min="0" step="any" value="3.6"></div>
+    </div>
+    <label>이자 계산</label>
+    <div class="radios">
+      <label><input type="radio" name="method" value="simple" checked> 단리</label>
+      <label><input type="radio" name="method" value="monthly"> 월복리</label>
+    </div>
+    <label>세금</label>
+    <div class="radios">
+      <label><input type="radio" name="tax" value="normal" checked> 일반 15.4%</label>
+      <label><input type="radio" name="tax" value="free"> 비과세</label>
+      <label><input type="radio" name="tax" value="custom"> 직접 입력</label>
+    </div>
+    <label for="customRate">직접 입력 세율(%, 지방세 포함) - '직접 입력'을 골랐을 때만</label>
+    <input id="customRate" name="customRate" type="number" inputmode="decimal" min="0" step="any" value="1.4">
+  </form>
+
+  <section class="result" aria-live="polite">
+    <h2>만기 수령액(세후)</h2>
+    <div class="big" data-out="total">0원</div>
+    <dl class="out">
+      <dt>원금</dt><dd data-out="principal">0원</dd>
+      <dt>세전 이자</dt><dd data-out="interest">0원</dd>
+      <dt>이자소득세</dt><dd data-out="incomeTax">0원</dd>
+      <dt>지방소득세</dt><dd data-out="localTax">0원</dd>
+      <dt>세후 이자</dt><dd data-out="afterTax">0원</dd>
+    </dl>
+    <p class="disclaimer">참고용 계산입니다. 실제 이자는 은행의 날짜 계산·우대 조건에 따라 다르고, 실제 세액은 국세청 기준입니다.</p>
+  </section>
+
+  <section>
+    <h2>사용법</h2>
+    <ol>
+      <li>적금인지 예금인지 고르고, 월 납입액(적금) 또는 맡길 돈(예금)을 넣습니다.</li>
+      <li>기간과 연 금리를 넣습니다. 우대금리를 받으면 우대까지 더한 금리를 넣으세요.</li>
+      <li>상품 설명서에 '단리'인지 '월복리'인지 적혀 있습니다. 대부분 적금은 단리입니다.</li>
+      <li>비과세 상품(예: 장병내일준비적금, 비과세종합저축 대상자)은 '비과세'를 고릅니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>적금 연 3.6%인데 왜 이자가 생각보다 적나요?</summary>
+      <p>적금은 첫 달 넣은 돈만 12개월 이자를 받고 마지막 달 넣은 돈은 1개월치만 받습니다. 그래서 1년 적금의 실제 이자는 같은 금리 예금의 절반 정도(약 6.5개월치)입니다.</p></details>
+    <details><summary>단리와 월복리는 얼마나 차이 나나요?</summary>
+      <p>월복리는 매달 붙은 이자에도 다시 이자가 붙습니다. 1~2년 짧은 기간에는 차이가 작고, 기간이 길고 금리가 높을수록 커집니다.</p></details>
+    <details><summary>이자소득세 15.4%는 언제 떼나요?</summary>
+      <p>만기(또는 이자 받는 날)에 은행이 소득세 14%와 지방소득세 1.4%를 떼고 줍니다. 따로 신고할 필요는 없지만, 이자·배당이 한 해 2천만 원을 넘으면 종합과세 대상입니다.</p></details>
+    <details><summary>세금우대(1.4% 등)는 어떻게 넣나요?</summary>
+      <p>'직접 입력'을 고르고 지방세까지 포함한 세율 한 숫자를 넣습니다. 상호금융 예탁금처럼 해마다 세율이 바뀌는 상품은 가입하는 곳에서 그 해 세율을 확인하세요.</p></details>
+  </section>
+
+  <section>
+    <h2>계산에 쓴 기준</h2>
+    <table class="rules" data-keys="withholdingRate,localTaxRatio,financialIncomeThreshold"></table>
+  </section>
+</main>
+<footer>참고용, 실제 세액은 국세청 기준입니다. 입력한 숫자는 이 화면에서만 계산되고 어디로도 보내지 않습니다.</footer>
+<script src="rules.js"></script>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

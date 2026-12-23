@@ -1,0 +1,69 @@
+/* 계산기 모음 - 폰 우선, 외부 글꼴·이미지 없음 */
+:root {
+  --ink: #1f2a33; --sub: #5b6873; --line: #d9e0e5; --bg: #f5f7f8; --card: #fff;
+  --main: #2f4858; --accent: #0f766e; --warn: #b45309; --bad: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+a { color: var(--accent); }
+.top { background: var(--main); color: #fff; padding: 14px 16px; }
+.top a { color: #fff; text-decoration: none; font-size: 14px; opacity: .85; }
+.top h1 { margin: 4px 0 0; font-size: 21px; line-height: 1.35; }
+.top p { margin: 4px 0 0; font-size: 14px; opacity: .85; }
+main { max-width: 720px; margin: 0 auto; padding: 12px; }
+section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+h3 { font-size: 16px; margin: 12px 0 6px; }
+label { display: block; font-size: 14px; color: var(--sub); margin: 10px 0 4px; }
+input, select {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.radios { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; }
+.radios label { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink); font-size: 15px; }
+.radios input { width: auto; }
+.hint { font-size: 13px; color: var(--sub); margin: 4px 0 0; }
+button {
+  font: inherit; border: 1px solid var(--accent); color: var(--accent); background: #fff;
+  border-radius: 8px; padding: 8px 12px; margin-top: 10px; cursor: pointer;
+}
+.trade { border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 10px; }
+.trade:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.trade-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+.trade-head button { margin: 0; padding: 2px 8px; font-size: 13px; border-color: var(--line); color: var(--sub); }
+.result { border-color: var(--accent); }
+.big { font-size: 28px; font-weight: 700; color: var(--accent); margin: 2px 0 8px; }
+dl.out { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-size: 15px; }
+dl.out dt { color: var(--sub); }
+dl.out dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.msg { padding: 8px 10px; border-radius: 8px; background: #ecfdf5; font-size: 14px; margin: 8px 0 0; }
+.msg.warn { background: #fffbeb; color: var(--warn); }
+.disclaimer { font-size: 13px; color: var(--sub); background: #eef2f4; border-radius: 8px; padding: 8px 10px; margin: 10px 0 0; }
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 6px 0 0; font-size: 15px; }
+ol, ul { padding-left: 20px; margin: 4px 0; }
+.rules { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rules th, .rules td { border-top: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+.rules th { color: var(--sub); font-weight: 600; }
+.badge { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 6px; background: #ecfdf5; color: var(--accent); white-space: nowrap; }
+.badge.need { background: #fef3c7; color: var(--warn); }
+.tools { list-style: none; padding: 0; margin: 0; }
+.tools li { border-top: 1px solid var(--line); }
+.tools li:first-child { border-top: 0; }
+.tools a { display: block; padding: 12px 2px; text-decoration: none; color: var(--ink); }
+.tools a strong { display: block; color: var(--accent); font-size: 17px; }
+.tools a span { font-size: 14px; color: var(--sub); }
+footer { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; font-size: 13px; color: var(--sub); }
+[hidden] { display: none !important; }
+@media (min-width: 720px) {
+  .top { padding: 18px 24px; }
+  .top h1 { font-size: 24px; }
+}

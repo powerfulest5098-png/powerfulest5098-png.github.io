@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4858">
+<title>배당소득세·금융소득종합과세 계산기 - 2천만 원 기준 확인</title>
+<meta name="description" content="국내 이자·배당과 미국 주식 배당의 원천징수 세금(15.4%, 미국 15%)과 금융소득종합과세 2천만 원 기준을 넘는지, 넘으면 대략 얼마를 더 내는지 계산합니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html">← 계산기 모음</a>
+  <h1>배당소득세 · 금융소득종합과세 계산기</h1>
+  <p>올해 이자·배당이 2천만 원을 넘는지, 넘으면 얼마나 더 내는지</p>
+</header>
+<main>
+  <form id="calc" class="card" data-tool="dividend" autocomplete="off">
+    <h2>올해 받은 금융소득(세전)</h2>
+    <label for="domestic">국내 이자·배당 합계(원)</label>
+    <input id="domestic" name="domestic" type="number" inputmode="numeric" min="0" step="1" value="15000000">
+    <label for="foreign">해외(미국) 배당 합계(원화, 세전)</label>
+    <input id="foreign" name="foreign" type="number" inputmode="numeric" min="0" step="1" value="10000000">
+    <label for="otherBase">다른 종합소득 과세표준(원)</label>
+    <input id="otherBase" name="otherBase" type="number" inputmode="numeric" min="0" step="1" value="30000000">
+    <p class="hint">근로·사업소득에서 각종 공제를 뺀 과세표준입니다. 연말정산 영수증의 '과세표준' 칸. 모르면 0.</p>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <h2>결과</h2>
+    <dl class="out">
+      <dt>금융소득 합계</dt><dd data-out="financialIncome">0원</dd>
+      <dt>종합과세 기준</dt><dd data-out="threshold">0원</dd>
+    </dl>
+    <p class="msg" data-show-if="!over">기준 아래입니다. 받을 때 떼인 세금(원천징수)으로 끝나고, 기준까지 <b data-out="room">0원</b> 남았습니다.</p>
+    <p class="msg warn" data-show-if="over">기준을 <b data-out="overBy">0원</b> 넘었습니다. 다음 해 5월 종합소득세 신고 대상이며, 금융소득 때문에 대략 <b data-out="extraTotal">0원</b>(지방세 포함)을 더 낼 수 있습니다.</p>
+    <h3>받을 때 떼이는 세금</h3>
+    <dl class="out">
+      <dt>국내분 소득세(14%)</dt><dd data-out="domesticTax">0원</dd>
+      <dt>국내분 지방소득세(1.4%)</dt><dd data-out="domesticLocal">0원</dd>
+      <dt>미국 현지 원천징수(15%)</dt><dd data-out="foreignWithheld">0원</dd>
+      <dt>해외분 국내 추가 원천징수</dt><dd data-out="koreaExtraOnForeign">0원</dd>
+    </dl>
+    <div data-show-if="over">
+      <h3>2천만 원 넘을 때 비교과세(대략)</h3>
+      <dl class="out">
+        <dt>종합과세식 소득세</dt><dd data-out="methodA">0원</dd>
+        <dt>분리과세식 소득세</dt><dd data-out="methodB">0원</dd>
+        <dt>더 내는 소득세</dt><dd data-out="extraTax">0원</dd>
+        <dt>더 내는 지방소득세</dt><dd data-out="extraLocal">0원</dd>
+      </dl>
+    </div>
+    <p class="disclaimer">참고용 계산입니다. 실제 세액은 국세청 기준입니다. 배당가산(Gross-up)·배당세액공제, 외국납부세액공제 한도, 고배당 기업 분리과세는 넣지 않은 대략치입니다.</p>
+  </section>
+
+  <section>
+    <h2>사용법</h2>
+    <ol>
+      <li>올해 1월 ~ 12월에 받은 국내 예금 이자·국내 주식 배당·ETF 분배금을 세금 떼기 전 금액으로 더해 넣습니다.</li>
+      <li>미국 주식 배당은 세전 달러 금액에 받은 날 환율을 곱한 원화 합계를 넣습니다.</li>
+      <li>근로소득이 있으면 다른 종합소득 과세표준을 넣어야 더 낼 세금이 맞게 나옵니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>금융소득종합과세 2천만 원은 무엇을 더한 금액인가요?</summary>
+      <p>한 사람이 1년 동안 받은 이자소득과 배당소득(국내+해외)을 세전 금액으로 합친 것입니다. 비과세·분리과세 상품(ISA 비과세분 등)은 빠집니다.</p></details>
+    <details><summary>2천만 원을 넘으면 넘은 돈 전부에 높은 세율이 붙나요?</summary>
+      <p>아닙니다. 2천만 원까지는 14%로 그대로 두고, 넘는 부분만 다른 소득과 합쳐 누진세율을 적용합니다. 또 '전부 14%'로 계산한 금액보다 적게 내지 않도록 둘 중 큰 쪽을 냅니다(비교과세).</p></details>
+    <details><summary>미국 주식 배당은 세금을 두 번 내나요?</summary>
+      <p>미국에서 15%를 떼고, 한국 세율(14%)보다 높으므로 국내에서 추가로 떼지 않습니다. 종합과세 대상이 되면 미국에서 낸 세금은 외국납부세액공제로 빼줍니다.</p></details>
+    <details><summary>건강보험료에도 영향이 있나요?</summary>
+      <p>금융소득이 일정 금액을 넘으면 건강보험 피부양자 자격이나 지역보험료에 영향이 있을 수 있습니다. 이 계산기는 세금만 계산하므로 국민건강보험공단 안내를 함께 확인하세요.</p></details>
+    <details><summary>고배당 기업 배당 분리과세는 반영되나요?</summary>
+      <p>2026 ~ 2028년에 받는 일부 고배당 상장사 배당은 따로 낮은 구간 세율로 분리과세할 수 있게 바뀌었지만, 대상 요건이 복잡해 이 계산기에는 넣지 않았습니다. 해당 배당이 있으면 실제 세금은 여기보다 적을 수 있습니다.</p></details>
+    <details><summary>15.4%는 어떻게 나온 숫자인가요?</summary>
+      <p>소득세 14%에 지방소득세(소득세의 10%) 1.4%를 더한 것입니다.</p></details>
+  </section>
+
+  <section>
+    <h2>계산에 쓴 기준</h2>
+    <table class="rules" data-keys="withholdingRate,localTaxRatio,financialIncomeThreshold,usDividendWithholding,incomeTaxBrackets,highDividendSeparate"></table>
+  </section>
+</main>
+<footer>참고용, 실제 세액은 국세청 기준입니다. 입력한 숫자는 이 화면에서만 계산되고 어디로도 보내지 않습니다.</footer>
+<script src="rules.js"></script>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4858">
+<title>연금저축·IRP 세액공제 계산기 - 16.5%/13.2%, 한도 600·900만 원</title>
+<meta name="description" content="연금저축과 IRP에 넣은 돈으로 연말정산에서 돌려받는 세액공제를 계산합니다. 총급여 5,500만 원 이하 16.5%, 초과 13.2%, 연금저축 600만 원·합산 900만 원 한도 반영.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html">← 계산기 모음</a>
+  <h1>연금저축 · IRP 세액공제 계산기</h1>
+  <p>올해 넣은 돈으로 연말정산에서 얼마 돌려받는지</p>
+</header>
+<main>
+  <form id="calc" class="card" data-tool="pension" autocomplete="off">
+    <label>소득 종류</label>
+    <div class="radios">
+      <label><input type="radio" name="incomeKind" value="salary" checked> 근로소득(직장인)</label>
+      <label><input type="radio" name="incomeKind" value="other"> 근로소득 없음(사업 등)</label>
+    </div>
+    <label for="salary">총급여(원) - 직장인</label>
+    <input id="salary" name="salary" type="number" inputmode="numeric" min="0" step="1" value="40000000">
+    <label for="otherIncome">종합소득금액(원) - 근로소득이 없을 때</label>
+    <input id="otherIncome" name="otherIncome" type="number" inputmode="numeric" min="0" step="1" value="0">
+    <div class="row2">
+      <div><label for="savings">연금저축 납입(원)</label>
+        <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="1" value="7000000"></div>
+      <div><label for="irp">IRP 납입(원)</label>
+        <input id="irp" name="irp" type="number" inputmode="numeric" min="0" step="1" value="3000000"></div>
+    </div>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <h2>돌려받는 세금(지방세 포함)</h2>
+    <div class="big" data-out="total">0원</div>
+    <dl class="out">
+      <dt>공제 대상 금액</dt><dd data-out="base">0원</dd>
+      <dt>　그중 연금저축</dt><dd data-out="savingsBase">0원</dd>
+      <dt>　그중 IRP</dt><dd data-out="irpBase">0원</dd>
+      <dt>공제율(지방세 포함)</dt><dd data-out="rateWithLocal" data-fmt="pct">0%</dd>
+      <dt>소득세 공제</dt><dd data-out="credit">0원</dd>
+      <dt>지방소득세 공제</dt><dd data-out="localCredit">0원</dd>
+      <dt>한도 넘어 공제 못 받는 돈</dt><dd data-out="overLimit">0원</dd>
+    </dl>
+    <p class="msg" data-show-if="room">한도까지 <b data-out="room">0원</b> 더 넣으면 <b data-out="roomGain">0원</b>을 더 돌려받을 수 있습니다(최대 <span data-out="maxTotal">0원</span>).</p>
+    <p class="disclaimer">참고용 계산입니다. 실제 세액은 국세청 기준이며, 돌려받는 돈은 내가 낸 세금(결정세액)보다 클 수 없습니다.</p>
+  </section>
+
+  <section>
+    <h2>사용법</h2>
+    <ol>
+      <li>직장인은 총급여(비과세 수당 뺀 연봉)를, 근로소득이 없으면 종합소득금액을 넣습니다.</li>
+      <li>올해 1월 ~ 12월에 연금저축과 IRP에 넣은 돈을 각각 넣습니다.</li>
+      <li>결과의 금액이 연말정산(또는 5월 종합소득세 신고) 때 세금에서 빠지는 대략치입니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>연금저축만 900만 원 넣으면 다 공제되나요?</summary>
+      <p>아닙니다. 연금저축은 600만 원까지만 공제되고, 나머지 300만 원은 IRP로 채워야 합산 900만 원을 다 받습니다. IRP만으로는 900만 원 모두 가능합니다.</p></details>
+    <details><summary>16.5%와 13.2%는 무엇으로 나뉘나요?</summary>
+      <p>총급여 5,500만 원 이하(근로소득이 없으면 종합소득금액 4,500만 원 이하)는 15%+지방세 1.5% = 16.5%, 넘으면 12%+1.2% = 13.2%입니다.</p></details>
+    <details><summary>낸 세금이 적으면 다 돌려받나요?</summary>
+      <p>세액공제는 낸 세금(결정세액) 안에서만 빼줍니다. 사회초년생처럼 결정세액이 작으면 계산 결과보다 적게 돌려받을 수 있습니다.</p></details>
+    <details><summary>나중에 연금이 아니라 중간에 찾으면요?</summary>
+      <p>공제받은 원금과 운용수익을 연금 외로 찾으면 기타소득세(16.5%)를 냅니다. 55세 이후 연금으로 받으면 낮은 연금소득세가 붙습니다.</p></details>
+  </section>
+
+  <section>
+    <h2>계산에 쓴 기준</h2>
+    <table class="rules" data-keys="pensionSavingsLimit,pensionTotalLimit,pensionSalaryCut,pensionIncomeCut,pensionRateHigh,pensionRateLow,localTaxRatio"></table>
+  </section>
+</main>
+<footer>참고용, 실제 세액은 국세청 기준입니다. 입력한 숫자는 이 화면에서만 계산되고 어디로도 보내지 않습니다.</footer>
+<script src="rules.js"></script>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

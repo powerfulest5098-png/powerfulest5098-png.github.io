@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4858">
+<title>해외주식 양도소득세 계산기 - 250만 원 공제·22%, 환율 반영</title>
+<meta name="description" content="미국 주식 등 해외주식을 팔았을 때 낼 양도소득세를 계산합니다. 연 250만 원 기본공제, 세율 22%(지방소득세 포함), 매수·매도 환율을 따로 넣어 원화 손익으로 계산. 손실 상계, 수수료 반영.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html">← 계산기 모음</a>
+  <h1>해외주식 양도소득세 계산기</h1>
+  <p>한 해 동안 판 해외주식의 원화 손익 → 250만 원 공제 → 22%</p>
+</header>
+<main>
+  <form id="calc" class="card" data-tool="overseas" autocomplete="off">
+    <h2>올해 판 거래</h2>
+    <div class="trades"></div>
+    <button type="button" class="add">+ 거래 추가</button>
+    <p class="hint">금액은 외화(예: 달러), 환율은 1달러당 원. 같은 해에 판 거래를 모두 넣으면 손실은 자동으로 상계됩니다.</p>
+  </form>
+  <template id="trade-tpl">
+    <div class="trade">
+      <div class="trade-head"><span class="trade-no">거래 1</span><button type="button" class="del">빼기</button></div>
+      <div class="row2">
+        <div><label>판 금액(외화)</label><input data-f="sell" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+        <div><label>판 날 환율(원)</label><input data-f="sellFx" type="number" inputmode="decimal" min="0" step="any" value="1400"></div>
+        <div><label>산 금액(외화)</label><input data-f="buy" type="number" inputmode="decimal" min="0" step="any" value="7000"></div>
+        <div><label>산 날 환율(원)</label><input data-f="buyFx" type="number" inputmode="decimal" min="0" step="any" value="1300"></div>
+        <div><label>수수료 합계(외화)</label><input data-f="fee" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+      </div>
+    </div>
+  </template>
+
+  <section class="result" aria-live="polite">
+    <h2>예상 세금</h2>
+    <div class="big" data-out="total">0원</div>
+    <dl class="out">
+      <dt>원화 양도차익(손실 상계 뒤)</dt><dd data-out="gain">0원</dd>
+      <dt>기본공제</dt><dd data-out="deduction">0원</dd>
+      <dt>과세표준</dt><dd data-out="taxable">0원</dd>
+      <dt>양도소득세(20%)</dt><dd data-out="incomeTax">0원</dd>
+      <dt>지방소득세(2%)</dt><dd data-out="localTax">0원</dd>
+      <dt>세후 이익</dt><dd data-out="afterTax">0원</dd>
+      <dt>이익 대비 세금</dt><dd data-out="effectiveRate" data-fmt="pct">0%</dd>
+    </dl>
+    <p class="disclaimer">참고용 계산입니다. 실제 세액은 국세청(홈택스) 신고 기준이며, 환율은 각 결제일의 기준환율을 써야 합니다.</p>
+  </section>
+
+  <section>
+    <h2>사용법</h2>
+    <ol>
+      <li>올해(1월 1일 ~ 12월 31일 결제분) 판 거래를 하나씩 넣습니다. 여러 번 나눠 샀다면 증권사 '양도소득 내역'의 취득가액(외화)을 씁니다.</li>
+      <li>판 날·산 날 환율은 각 <b>결제일</b> 서울외국환중개 기준환율을 넣습니다(증권사 내역에 함께 나옵니다).</li>
+      <li>손실 난 거래도 넣으면 이익과 합쳐 계산됩니다. 결과의 '예상 세금'이 다음 해 5월에 낼 금액의 대략치입니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>해외주식 양도소득세는 언제 내나요?</summary>
+      <p>한 해(1~12월) 손익을 합쳐 다음 해 5월 1일 ~ 31일에 홈택스로 확정신고·납부합니다. 많은 증권사가 무료 신고 대행을 해 줍니다.</p></details>
+    <details><summary>250만 원 공제는 계좌마다 받나요?</summary>
+      <p>아닙니다. 사람 한 명당 1년에 한 번, 해외주식(과 국내 과세 대상 주식) 그룹을 합쳐 250만 원입니다.</p></details>
+    <details><summary>환율은 어떤 걸 넣어야 하나요?</summary>
+      <p>판 금액은 판 대금을 받은 결제일, 산 금액은 산 대금을 낸 결제일의 기준환율로 각각 원화로 바꿉니다. 그래서 주가가 그대로여도 환율이 오르면 원화 이익이 생겨 세금이 나올 수 있습니다.</p></details>
+    <details><summary>손실 난 종목이 있으면 세금이 줄어드나요?</summary>
+      <p>같은 해에 판 손실은 이익과 합쳐 계산(상계)합니다. 다만 손실을 다음 해로 넘기는 이월공제는 없습니다.</p></details>
+    <details><summary>수수료도 빼주나요?</summary>
+      <p>매매 수수료 같은 필요경비는 양도차익에서 뺍니다. 이 계산기는 수수료를 판 날 환율로 바꿔 뺍니다.</p></details>
+    <details><summary>세율이 왜 22%인가요?</summary>
+      <p>양도소득세 20%에 지방소득세(소득세의 10%) 2%가 더해져 22%입니다.</p></details>
+  </section>
+
+  <section>
+    <h2>계산에 쓴 기준</h2>
+    <table class="rules" data-keys="overseasBasicDeduction,overseasRate,localTaxRatio,fxRule"></table>
+  </section>
+</main>
+<footer>참고용, 실제 세액은 국세청 기준입니다. 입력한 숫자는 이 화면에서만 계산되고 어디로도 보내지 않습니다.</footer>
+<script src="rules.js"></script>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
